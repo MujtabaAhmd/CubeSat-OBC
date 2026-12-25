@@ -25,7 +25,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "../../OS/cycle.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -159,28 +159,26 @@ void StartDefaultTask(void *argument)
 void SwCycle(void *argument)
 {
   /* USER CODE BEGIN SwCycle */
-	uint32_t nextWake = osKernelGetTickCount();
-	uint32_t period = osKernelGetTickFreq()/50U;
-	uint32_t frame = 0;
-  /* Infinite loop */
-  for(;;)
-  {
-
-    if(frame % 5U == 0){
-    	ADCS_Step();
-    }
-
-    if(frame % 50U == 0){
-    	Payload_Step();
-    }
-
-    frame = (frame + 1) % 50U;
-    nextWake += period;
-
-    if(osDelayUntil(nextWake) != osOK){
-
-    }
-
+	uint32_t next_wake = osKernelGetTickCount();
+    const uint32_t tick_freq = osKernelGetTickFreq();
+	uint32_t period = tick_freq/50U;
+	if ((tick_freq == 0U) || ((tick_freq % 50U) != 0U))
+	{
+	Error_Handler();
+	}
+	cycle_init();
+	/* Infinite loop */
+	for(;;)
+	{
+	cycle_schedule();
+	next_wake += period;
+	if (osDelayUntil(next_wake) != osOK)
+	{
+	  /* Record scheduling overrun */
+	  next_wake = osKernelGetTickCount();
+	  osDelay(period);
+	  next_wake = osKernelGetTickCount();
+	}
   }
   /* USER CODE END SwCycle */
 }

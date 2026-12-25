@@ -11,6 +11,7 @@ RM := rm -rf
 -include sources.mk
 -include USB_HOST/Target/subdir.mk
 -include USB_HOST/App/subdir.mk
+-include OS/subdir.mk
 -include Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/subdir.mk
 -include Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/subdir.mk
 -include Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/subdir.mk
@@ -68,8 +69,8 @@ all: main-build
 main-build: disc_firmware.elf secondary-outputs
 
 # Tool invocations
-disc_firmware.elf disc_firmware.map: $(OBJS) $(USER_OBJS) C:\1_Mujtaba\3_Technology\Cube\ Sat\OBC\Disc_Firmware\STM32F407VGTX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "disc_firmware.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"C:\1_Mujtaba\3_Technology\Cube Sat\OBC\Disc_Firmware\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="disc_firmware.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+disc_firmware.elf disc_firmware.map: $(OBJS) $(USER_OBJS) C:\1_Mujtaba\3_Technology\Cube\ Sat\OBC\Firmware\STM32F407VGTX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-gcc -o "disc_firmware.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"C:\1_Mujtaba\3_Technology\Cube Sat\OBC\Firmware\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="disc_firmware.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 

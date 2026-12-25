@@ -1,0 +1,60 @@
+# STM32CubeMX / CubeIDE
+# Keep .ioc, .mxproject, .project, .cproject, .settings/, shared .launch
+# files, linker scripts, startup code, Core/, Drivers/ and Middlewares/.
+# Keep vendor libraries and firmware assets outside build directories.
+
+# Eclipse workspace state and generated indexes
+.metadata/
+.recommenders/
+RemoteSystemsTempFiles/
+*.pdom
+.cache/clangd/
+compile_commands.json
+
+# CubeIDE build configurations and out-of-tree CMake builds
+Debug/
+Release/
+RelWithDebInfo/
+MinSizeRel/
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CMakeUserPresets.json
+.ninja_deps
+.ninja_log
+
+# Compiler and linker output from custom build configurations
+*.o
+*.obj
+*.elf
+*.axf
+*.map
+*.su
+*.cyclo
+*.gcda
+*.gcno
+*.gcov
+*.c.d
+*.s.d
+*.S.d
+*.cpp.d
+
+# Local debugger and editor state
+*.launch.bak
+*.log
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+~$*
+
+# Local Python tooling and private environment settings
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example

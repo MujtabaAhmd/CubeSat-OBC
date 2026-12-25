@@ -2,5 +2,5 @@
 ../Core/Src/freertos.c:94:6:MX_FREERTOS_Init	8	static
 ../Core/Src/freertos.c:139:6:StartDefaultTask	16	static
 ../Core/Src/freertos.c:159:6:SwCycle	32	static
-../Core/Src/freertos.c:190:6:ADCS_Step	8	static
-../Core/Src/freertos.c:194:6:Payload_Step	8	static
+../Core/Src/freertos.c:188:6:ADCS_Step	8	static
+../Core/Src/freertos.c:192:6:Payload_Step	8	static
