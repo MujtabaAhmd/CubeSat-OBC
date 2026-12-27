@@ -15,6 +15,8 @@
 
 #include "Cycle.h"
 #include "main.h"
+#include "mode_mng.h"
+#include "timing_config.h"
 #include <stdint.h>
 
 /* Private variables --------------------------------------------------------*/
@@ -50,16 +52,17 @@ void cycle_init(void)
 void cycle_schedule(void)
 {
     /* Mode management will execute at the start of each frame. */
-    // mode_manager_step();
+    mode_mng_update();
+    mode_mng_get_mode();
 
     /* Toggle the green LED every five frames. */
-    if (s_frame_count % 5U == 0U)
+    if (s_frame_count % HK_INTERVAL_FRAMES == HK_OFFSET_FRAMES)
     {
         HAL_GPIO_TogglePin(GPIOD, GPIO_PIN_12);
     }
 
     /* Toggle the orange LED every ten frames. */
-    if (s_frame_count % 10U == 0U)
+    if (s_frame_count % ADCS_INTERVAL_FRAMES == ADCS_OFFSET_FRAMES)
     {
         HAL_GPIO_TogglePin(GPIOD, GPIO_PIN_13);
     }

@@ -45,10 +45,10 @@
 
 /* Application frame offsets ------------------------------------------------*/
 
-#define HK_OFFSET_FRAMES            (5U)
+#define HK_OFFSET_FRAMES            (0U)
 #define ADCS_OFFSET_FRAMES          (0U)
-#define PAYLOAD_OFFSET_FRAMES       (3U)
-#define TELEMETRY_OFFSET_FRAMES     (7U)
-#define TELECOMMAND_OFFSET_FRAMES   (1U)
+#define PAYLOAD_OFFSET_FRAMES       (0U)
+#define TELEMETRY_OFFSET_FRAMES     (0U)
+#define TELECOMMAND_OFFSET_FRAMES   (0U)
 
 #endif /* TIMING_CONFIG_H */
