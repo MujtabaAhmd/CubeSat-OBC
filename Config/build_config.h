@@ -1,0 +1,9 @@
+#ifndef BUILD_CONFIG_H
+#define BUILD_CONFIG_H
+
+#define ENABLE_DEBUG_LOGGING       (0U)
+#define ENABLE_LED_SIMULATION      (0U)
+#define ENABLE_SENSOR_SIMULATION   (0U)
+#define ENABLE_TIMING_PROFILING    (0U)
+
+#endif /* BUILD_CONFIG_H */

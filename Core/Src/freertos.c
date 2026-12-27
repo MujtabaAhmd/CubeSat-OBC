@@ -25,7 +25,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "../../OS/cycle.h"
+#include "cycle.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/

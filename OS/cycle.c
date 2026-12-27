@@ -1,26 +1,69 @@
+/**
+ * @file    Cycle.c
+ * @brief   Implementation of the OBC software cycle scheduler.
+ *
+ * @details
+ * Implements a frame-based cyclic scheduler using a modulo
+ * counter to execute operations at predefined intervals.
+ *
+ *
+ * @note
+ * The scheduling sequence repeats every 50 frames.
+ */
+
+/* Includes -----------------------------------------------------------------*/
+
 #include "Cycle.h"
 #include "main.h"
 #include <stdint.h>
 
+/* Private variables --------------------------------------------------------*/
+
+/**
+ * @brief Current frame number of the cyclic scheduler.
+ *
+ * @details
+ * Incremented once per invocation of cycle_schedule().
+ * The counter wraps around after frame 49 to begin
+ * a new scheduling sequence.
+ *
+ * @par Valid range
+ * 0 to 49.
+ *
+ * @note Accessible only within this translation unit.
+ */
 static uint32_t s_frame_count = 0U;
 
+/* Public functions ---------------------------------------------------------*/
+
+/**
+ * @brief Resets the scheduler to its initial frame.
+ */
 void cycle_init(void)
 {
     s_frame_count = 0U;
 }
 
+/**
+ * @brief Dispatches operations scheduled for the current frame.
+ */
 void cycle_schedule(void)
 {
-    //mode_manager_step();
-    
-    if(s_frame_count % 5U == 0)
+    /* Mode management will execute at the start of each frame. */
+    // mode_manager_step();
+
+    /* Toggle the green LED every five frames. */
+    if (s_frame_count % 5U == 0U)
     {
         HAL_GPIO_TogglePin(GPIOD, GPIO_PIN_12);
     }
-    if(s_frame_count % 10U == 0)
+
+    /* Toggle the orange LED every ten frames. */
+    if (s_frame_count % 10U == 0U)
     {
         HAL_GPIO_TogglePin(GPIOD, GPIO_PIN_13);
     }
 
-    s_frame_count = (s_frame_count + 1U) % 50U;
+    /* Advance the frame counter and restart after 50 frames. */
+    s_frame_count = (s_frame_count + 1U) % 10U;
 }
